@@ -137,6 +137,64 @@ async function getItem(id) {
 }
 // ===== Шаг 5. Экран элемента: загрузка, данные, ошибка =====
 // ✎
+async function showItem(id) {
+  const myHash = location.hash;
 
+  show("Рецепт", message("Загружаем рецепт…", "loading"));
+
+  try {
+    const item = await getItem(id);
+
+    if (location.hash !== myHash) {
+      return;
+    }
+
+    if (item === undefined) {
+      showNotFound();
+      return;
+    }
+
+    const img = el("img", "recipe-img");
+    img.src = item.strMealThumb;
+    img.alt = item.strMeal;
+
+    const category = el("p", "meta", `Категория: ${item.strCategory}`);
+    const country = el("p", "meta", `Кухня: ${item.strArea}`);
+
+    const list = el("ul", "ingredients");
+
+    for (let i = 1; i <= 20; i++) {
+      const ingredient = item[`strIngredient${i}`];
+      const measure = item[`strMeasure${i}`];
+
+      if (ingredient) {
+        list.append(el("li", "", `${ingredient} — ${measure}`));
+      }
+    }
+
+    show(
+      item.strMeal,
+      img,
+      category,
+      country,
+      el("h3", "", "Ингредиенты"),
+      list,
+      el("h3", "", "Приготовление"),
+      el("p", "instructions", item.strInstructions),
+    );
+  } catch (error) {
+    if (location.hash !== myHash) {
+      return;
+    }
+
+    const btn = el("button", "btn", "Повторить");
+
+    btn.addEventListener("click", () => router());
+
+    show("Ошибка", message(error.message, "error"), btn);
+  }
+}
+
+ROUTES.item = showItem;
 // ===== Запуск =====
-// ✎ router();
+router();
