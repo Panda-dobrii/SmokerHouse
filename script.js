@@ -210,10 +210,23 @@ function searchForm(value = "") {
   const btn = el("button", "btn", "Найти");
   btn.type = "submit";
 
-  form.append(input, btn);
+  const hints = el("ul", "hints");
+
+  form.append(input, btn, hints);
+
+  let hintTimer = null;
+
+  input.addEventListener("input", () => {
+    clearTimeout(hintTimer);
+
+    hints.innerHTML = "";
+
+    hintTimer = setTimeout(() => showHints(input, hints), 400);
+  });
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    clearTimeout(hintTimer);
 
     const query = input.value.trim();
 
@@ -222,7 +235,6 @@ function searchForm(value = "") {
     }
 
     console.log(`поиск: ${query}`);
-
     location.hash = `#/search/${encodeURIComponent(query)}`;
   });
 
@@ -307,6 +319,38 @@ async function searchItems(text) {
   const data = await response.json();
 
   return data.meals ?? [];
+}
+
+// shag 5
+async function showHints(input, box) {
+  const query = input.value.trim();
+
+  box.innerHTML = "";
+
+  if (query.length < 3) {
+    return;
+  }
+
+  console.log(`подсказки: ${query}`);
+
+  try {
+    const items = await searchItems(query);
+
+    if (input.value.trim() !== query) {
+      return;
+    }
+
+    for (const item of items.slice(0, 3)) {
+      const link = el("a", "item-link", item.strMeal);
+      link.href = `#/item/${item.idMeal}`;
+
+      const li = el("li");
+      li.append(link);
+      box.append(li);
+    }
+  } catch (error) {
+    console.log(`подсказки не загрузились: ${error.message}`);
+  }
 }
 // ===== Запуск =====
 router();
