@@ -124,15 +124,7 @@ ROUTES.catalog = showCatalog;
 async function getItem(id) {
   const url = `${API}?i=${id}`;
 
-  console.log(`запрос: ${url}`);
-
-  const response = await fetch(url);
-
-  if (!response.ok) {
-    throw new Error(`сервер ответил ${response.status}`);
-  }
-
-  const data = await response.json();
+  const data = await getJson(url);
 
   return data.meals === null ? undefined : data.meals[0];
 }
@@ -302,19 +294,10 @@ async function searchItems(text) {
 
   const url = `${SEARCH_API}?${params}`;
 
-  console.log(`запрос: ${url}`);
-
-  const response = await fetch(url);
-
-  if (!response.ok) {
-    throw new Error(`сервер ответил ${response.status}`);
-  }
-
-  const data = await response.json();
+  const data = await getJson(url);
 
   return data.meals ?? [];
 }
-
 // shag 5
 async function showHints(input, box) {
   const query = input.value.trim();
@@ -415,6 +398,35 @@ function ingredientsTable(list) {
   }
 
   return table;
+}
+
+const TEN_MINUTES = 10 * 60 * 1000;
+const cache = new Map();
+
+async function getJson(url) {
+  const saved = cache.get(url);
+
+  if (saved !== undefined && Date.now() - saved.time < TEN_MINUTES) {
+    console.log(`из кэша: ${url}`);
+    return saved.data;
+  }
+
+  console.log(`запрос: ${url}`);
+
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`сервер ответил ${response.status}`);
+  }
+
+  const data = await response.json();
+
+  cache.set(url, {
+    data: data,
+    time: Date.now(),
+  });
+
+  return data;
 }
 // ===== Запуск =====
 router();
