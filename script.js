@@ -3,7 +3,7 @@ console.log("script.js подключен");
 // ===== Мой проект =====
 // Название: ✎
 // API: ✎ (адрес из README)
-const API = ""; // ✎ адрес API
+const API = "https://www.themealdb.com/api/json/v1/1/lookup.php";
 
 // ===== Элементы =====
 const view = document.querySelector("#view");
@@ -120,6 +120,21 @@ ROUTES.catalog = showCatalog;
 // ===== Шаг 4. Запрос: fetch, проверка response.ok, response.json() =====
 // ✎
 
+async function getItem(id) {
+  const url = `${API}?i=${id}`;
+
+  console.log(`запрос: ${url}`);
+
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`сервер ответил ${response.status}`);
+  }
+
+  const data = await response.json();
+
+  return data.meals === null ? undefined : data.meals[0];
+}
 // ===== Шаг 5. Экран элемента: загрузка, данные, ошибка =====
 // ✎
 
