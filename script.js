@@ -138,10 +138,11 @@ async function getItem(id) {
 }
 // ===== Шаг 5. Экран элемента: загрузка, данные, ошибка =====
 // ✎
-async function showItem(id) {
+async function showItem(id, active) {
   const myHash = location.hash;
+  const base = `#/item/${id}`;
 
-  show("Рецепт", message("Загружаем рецепт…", "loading"));
+  show("Рецепт", tabs(base, active), message("Загружаем рецепт…", "loading"));
 
   try {
     const item = await getItem(id);
@@ -155,6 +156,11 @@ async function showItem(id) {
       return;
     }
 
+    if (active === "ingredients") {
+      show(item.strMeal, tabs(base, active), message("Здесь будут ингредиенты."));
+      return;
+    }
+
     const img = el("img", "recipe-img");
     img.src = item.strMealThumb;
     img.alt = item.strMeal;
@@ -162,24 +168,12 @@ async function showItem(id) {
     const category = el("p", "meta", `Категория: ${item.strCategory}`);
     const country = el("p", "meta", `Кухня: ${item.strArea}`);
 
-    const list = el("ul", "ingredients");
-
-    for (let i = 1; i <= 20; i++) {
-      const ingredient = item[`strIngredient${i}`];
-      const measure = item[`strMeasure${i}`];
-
-      if (ingredient) {
-        list.append(el("li", "", `${ingredient} — ${measure}`));
-      }
-    }
-
     show(
       item.strMeal,
+      tabs(base, active),
       img,
       category,
       country,
-      el("h3", "", "Ингредиенты"),
-      list,
       el("h3", "", "Приготовление"),
       el("p", "instructions", item.strInstructions),
     );
@@ -189,14 +183,11 @@ async function showItem(id) {
     }
 
     const btn = el("button", "btn", "Повторить");
-
     btn.addEventListener("click", () => router());
 
-    show("Ошибка", message(error.message, "error"), btn);
+    show("Ошибка", tabs(base, active), message(error.message, "error"), btn);
   }
 }
-
-ROUTES.item = showItem;
 
 function searchForm(value = "") {
   const form = el("form", "search");
@@ -352,5 +343,34 @@ async function showHints(input, box) {
     console.log(`подсказки не загрузились: ${error.message}`);
   }
 }
+function tabs(base, active) {
+  const box = el("nav", "tabs");
+
+  const recipe = el("a", "tab", "Рецепт");
+  recipe.href = base;
+
+  const ingredients = el("a", "tab", "Ингредиенты");
+  ingredients.href = `${base}/ingredients`;
+
+  if (active === "ingredients") {
+    ingredients.classList.add("is-active");
+  } else {
+    recipe.classList.add("is-active");
+  }
+
+  box.append(recipe, ingredients);
+
+  return box;
+}
+
+function showItemTab(id, view) {
+  if (view === "ingredients") {
+    showItem(id, "ingredients");
+  } else {
+    showItem(id, "recipe");
+  }
+}
+
+ROUTES.item = showItemTab;
 // ===== Запуск =====
 router();
