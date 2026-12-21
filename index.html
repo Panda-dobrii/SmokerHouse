@@ -1,38 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Мой проект — SPA</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
-</head>
-<body>
-  <!-- 1. Шапка и меню: ссылки меняют только # в адресе -->
-  <header class="header">
-    <div class="brand-row">
-      <img class="logo" src="images/logo.svg" alt="" width="44" height="44">
-      <div>
-        <h1 class="brand">Мой проект</h1>
-        <p class="tagline">✎ О чем проект · SPA на чистом JS</p>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Мой проект — SPA</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <!-- 1. Шапка и меню: ссылки меняют только # в адресе -->
+    <header class="header">
+      <div class="brand-row">
+        <img class="logo" src="images/logo.svg" alt="" width="44" height="44" />
+        <div>
+          <h1 class="brand">Мой проект</h1>
+          <p class="tagline">✎ О чем проект · SPA на чистом JS</p>
+        </div>
       </div>
-    </div>
-    <nav class="nav" id="nav" aria-label="Разделы">
-      <a href="#/" data-page="home">Главная</a>
-      <a href="#/list" data-page="list">Список</a>
-      <a href="#/about" data-page="about">О проекте</a>
-    </nav>
-  </header>
+      <nav class="nav" id="nav" aria-label="Разделы">
+        <a href="#/" data-page="home">Главная</a>
+        <a href="#/list" data-page="list">Список</a>
+        <a href="#/catalog" data-page="catalog">Каталог</a>
+        <a href="#/about" data-page="about">О проекте</a>
+      </nav>
+    </header>
 
-  <!-- 2. Экран: его содержимое рисует script.js -->
-  <main class="view" id="view" aria-live="polite">
-    <h2 class="view-title">Мой проект</h2>
-    <p class="message">Экраны появятся в шаге 2.</p>
-  </main>
+    <!-- 2. Экран: его содержимое рисует script.js -->
+    <main class="view" id="view" aria-live="polite">
+      <h2 class="view-title">Мой проект</h2>
+      <p class="message">Экраны появятся в шаге 2.</p>
+    </main>
 
-  <!-- 3. Подвал: Open-Meteo просит указывать источник -->
-  <footer class="footer">
-    <p class="copy">Данные: ✎ название API и ссылка на него</p>
-  </footer>
-</body>
+    <!-- 3. Подвал: Open-Meteo просит указывать источник -->
+    <footer class="footer">
+      <p class="copy">Данные: ✎ название API и ссылка на него</p>
+    </footer>
+  </body>
 </html>

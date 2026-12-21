@@ -99,7 +99,24 @@ function router() {
 window.addEventListener("hashchange", router);
 // ===== Шаг 3. Экран-список: ссылки на #/item/id =====
 // ✎
+const ITEMS = [{ id: "52927", name: "Копчёный брискет по-монреальски" }];
 
+function showCatalog() {
+  const list = el("ul", "item-list");
+
+  for (const item of ITEMS) {
+    const link = el("a", "item-link", item.name);
+    link.href = `#/item/${item.id}`;
+
+    const li = el("li");
+    li.append(link);
+    list.append(li);
+  }
+
+  show("Каталог", list);
+}
+
+ROUTES.catalog = showCatalog;
 // ===== Шаг 4. Запрос: fetch, проверка response.ok, response.json() =====
 // ✎
 
