@@ -100,7 +100,11 @@ function router() {
 window.addEventListener("hashchange", router);
 // ===== Шаг 3. Экран-список: ссылки на #/item/id =====
 // ✎
-const ITEMS = [{ id: "52927", name: "Копчёный брискет по-монреальски" }];
+const ITEMS = [
+  { id: "52927", name: "Копчёный брискет по-монреальски" },
+  { id: "52812", name: "Томлёная говяжья грудинка" },
+  { id: "53105", name: "Курица на барбекю с дымком" },
+];
 
 function showCatalog() {
   const list = el("ul", "item-list");
@@ -165,7 +169,7 @@ async function showItem(id, active) {
 
     show(
       item.strMeal,
-      tabs(base, active),
+      tabs(base, active, item),
       img,
       category,
       country,
@@ -489,5 +493,35 @@ function favButton(item) {
 
   return btn;
 }
+
+function showFavorites() {
+  const list = loadFavorites();
+
+  if (list.length === 0) {
+    show("Избранное", message("Пока пусто. Откройте рецепт и нажмите ☆."));
+    return;
+  }
+
+  const ul = el("ul", "item-list");
+
+  for (const item of list) {
+    const link = el("a", "item-link");
+    link.href = `#/item/${item.id}`;
+
+    const img = el("img", "fav-img");
+    img.src = item.image;
+    img.alt = item.name;
+
+    link.append(img, el("p", "", item.name), el("span", "meta", item.area));
+
+    const li = el("li");
+    li.append(link);
+    ul.append(li);
+  }
+
+  show("Избранное", ul);
+}
+
+ROUTES.favorites = showFavorites;
 // ===== Запуск =====
 router();
