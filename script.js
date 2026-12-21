@@ -229,7 +229,7 @@ function searchForm(value = "") {
   return form;
 }
 
-function showSearch(text) {
+async function showSearch(text) {
   const query = decodeURIComponent(text || "");
   const form = searchForm(query);
 
@@ -243,7 +243,46 @@ function showSearch(text) {
     return;
   }
 
-  show("Поиск рецептов", form, message(`Ищем «${query}»…`));
+  const myHash = location.hash;
+
+  show("Поиск рецептов", form, message(`Ищем «${query}»…`, "loading"));
+
+  try {
+    const items = await searchItems(query);
+
+    if (location.hash !== myHash) {
+      return;
+    }
+
+    console.log(`найдено: ${items.length}`);
+
+    if (items.length === 0) {
+      show("Поиск рецептов", form, message("Ничего не найдено."));
+      return;
+    }
+
+    const list = el("ul", "item-list");
+
+    for (const item of items) {
+      const link = el("a", "item-link", item.strMeal);
+      link.href = `#/item/${item.idMeal}`;
+
+      const li = el("li");
+      li.append(link);
+      list.append(li);
+    }
+
+    show("Поиск рецептов", form, list);
+  } catch (error) {
+    if (location.hash !== myHash) {
+      return;
+    }
+
+    const btn = el("button", "btn", "Повторить");
+    btn.addEventListener("click", () => router());
+
+    show("Поиск рецептов", form, message(error.message, "error"), btn);
+  }
 }
 
 ROUTES.search = showSearch;
