@@ -247,5 +247,27 @@ function showSearch(text) {
 }
 
 ROUTES.search = showSearch;
+
+const SEARCH_API = "https://www.themealdb.com/api/json/v1/1/search.php";
+
+async function searchItems(text) {
+  const params = new URLSearchParams({
+    s: text,
+  });
+
+  const url = `${SEARCH_API}?${params}`;
+
+  console.log(`запрос: ${url}`);
+
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`сервер ответил ${response.status}`);
+  }
+
+  const data = await response.json();
+
+  return data.meals ?? [];
+}
 // ===== Запуск =====
 router();
