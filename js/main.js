@@ -2,6 +2,7 @@ console.log("main.js подключен");
 
 import { getItem, searchItems } from "./api.js";
 import { el, show, message, retryButton } from "./ui.js";
+import { loadFavorites, saveFavorites, isFavorite } from "./storage.js";
 // ===== Мой проект =====
 // Название: ✎
 
@@ -354,28 +355,6 @@ function ingredientsTable(list) {
   }
 
   return table;
-}
-
-const FAV_KEY = "smokerhouse-favorites";
-
-function loadFavorites() {
-  try {
-    const list = JSON.parse(localStorage.getItem(FAV_KEY));
-
-    return Array.isArray(list) ? list : [];
-  } catch (error) {
-    return [];
-  }
-}
-
-function saveFavorites(list) {
-  localStorage.setItem(FAV_KEY, JSON.stringify(list));
-
-  console.log(`в избранном: ${list.length}`);
-}
-
-function isFavorite(id) {
-  return loadFavorites().some((f) => f.id === id);
 }
 
 function favButton(item) {
