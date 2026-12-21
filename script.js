@@ -157,7 +157,10 @@ async function showItem(id, active) {
     }
 
     if (active === "ingredients") {
-      show(item.strMeal, tabs(base, active), message("Здесь будут ингредиенты."));
+      const list = toIngredients(item);
+
+      show(item.strMeal, tabs(base, active), ingredientsTable(list));
+
       return;
     }
 
@@ -389,6 +392,29 @@ function toIngredients(item) {
   }
 
   return list;
+}
+function ingredientsTable(list) {
+  if (list.length === 0) {
+    return message("Нет данных об ингредиентах.");
+  }
+
+  const table = el("table", "ingredients-table");
+
+  const head = el("tr");
+
+  head.append(el("th", "", "Ингредиент"), el("th", "", "Количество"));
+
+  table.append(head);
+
+  for (const item of list) {
+    const row = el("tr");
+
+    row.append(el("td", "", item.name), el("td", "", item.measure || "—"));
+
+    table.append(row);
+  }
+
+  return table;
 }
 // ===== Запуск =====
 router();
