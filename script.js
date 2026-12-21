@@ -68,7 +68,35 @@ window.addEventListener("hashchange", () => {
 });
 // ===== Шаг 2. Экраны и роутер: ROUTES, router(), «не найдено» =====
 // ✎ showHome, showAbout, showNotFound, ROUTES, router, hashchange
+function showHome() {
+  show("SMOKEHOUSE", message("Брискет и мясо в смокере"));
+}
 
+function showAbout() {
+  show("О проекте", message("Каталог рецептов приготовления мяса в смокере."));
+}
+
+function showNotFound() {
+  show("Страница не найдена", message("Такого маршрута нет.", "error"));
+}
+
+const ROUTES = {
+  home: showHome,
+  about: showAbout,
+};
+
+function router() {
+  const route = parseHash();
+  const screen = ROUTES[route.page];
+
+  if (screen === undefined) {
+    showNotFound();
+  } else {
+    screen(route.param);
+  }
+}
+
+window.addEventListener("hashchange", router);
 // ===== Шаг 3. Экран-список: ссылки на #/item/id =====
 // ✎
 
