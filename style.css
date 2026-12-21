@@ -328,3 +328,23 @@ h2 {
 .ingredients-table tr:last-child td {
   border-bottom: none;
 }
+/* Кнопка избранного */
+.fav-btn {
+  padding: 10px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  color: var(--color-dark);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fav-btn:hover {
+  background-color: var(--color-accent-soft);
+}
+
+.fav-btn[aria-pressed="true"] {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+}

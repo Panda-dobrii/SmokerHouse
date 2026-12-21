@@ -151,7 +151,7 @@ async function showItem(id, active) {
     if (active === "ingredients") {
       const list = toIngredients(item);
 
-      show(item.strMeal, tabs(base, active), ingredientsTable(list));
+      show(item.strMeal, tabs(base, active, item), ingredientsTable(list));
 
       return;
     }
@@ -180,7 +180,7 @@ async function showItem(id, active) {
     const btn = el("button", "btn", "Повторить");
     btn.addEventListener("click", () => router());
 
-    show("Ошибка", tabs(base, active), message(error.message, "error"), btn);
+    show("Ошибка", tabs(base, active, item), message(error.message, "error"), btn);
   }
 }
 
@@ -329,7 +329,7 @@ async function showHints(input, box) {
     console.log(`подсказки не загрузились: ${error.message}`);
   }
 }
-function tabs(base, active) {
+function tabs(base, active, item) {
   const box = el("nav", "tabs");
 
   const recipe = el("a", "tab", "Рецепт");
@@ -345,6 +345,10 @@ function tabs(base, active) {
   }
 
   box.append(recipe, ingredients);
+
+  if (item !== undefined) {
+    box.append(favButton(item));
+  }
 
   return box;
 }
@@ -444,6 +448,46 @@ function saveFavorites(list) {
   localStorage.setItem(FAV_KEY, JSON.stringify(list));
 
   console.log(`в избранном: ${list.length}`);
+}
+
+function isFavorite(id) {
+  return loadFavorites().some((f) => f.id === id);
+}
+
+function favButton(item) {
+  const btn = el("button", "fav-btn");
+  const id = item.idMeal;
+
+  btn.type = "button";
+
+  function paint() {
+    const on = isFavorite(id);
+
+    btn.textContent = on ? "★ В избранном" : "☆ В избранное";
+    btn.setAttribute("aria-pressed", String(on));
+  }
+
+  btn.addEventListener("click", () => {
+    let list = loadFavorites();
+
+    if (isFavorite(id)) {
+      list = list.filter((f) => f.id !== id);
+    } else {
+      list.push({
+        id: id,
+        name: item.strMeal,
+        area: item.strArea,
+        image: item.strMealThumb,
+      });
+    }
+
+    saveFavorites(list);
+    paint();
+  });
+
+  paint();
+
+  return btn;
 }
 // ===== Запуск =====
 router();
