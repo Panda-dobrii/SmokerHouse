@@ -13,9 +13,11 @@ const nav = document.querySelector("#nav");
 // Подсветить пункт меню: data-page у ссылки совпадает с экраном
 function setActive(page) {
   let current = page;
-  if (page === "city") {
-    current = "cities"; // город — часть раздела «Города»
+
+  if (page === "item") {
+    current = "catalog";
   }
+
   for (const a of nav.querySelectorAll("a")) {
     a.classList.toggle("is-active", a.dataset.page === current);
   }
@@ -61,11 +63,13 @@ function router() {
   const route = parseHash();
   const screen = ROUTES[route.page];
 
-  if (screen === undefined) {
+  if (typeof screen !== "function") {
     showNotFound();
   } else {
     screen(...route.params);
   }
+
+  setActive(route.page);
 }
 
 window.addEventListener("hashchange", router);
@@ -147,7 +151,7 @@ async function showItem(id, active) {
 
     const btn = retryButton();
 
-    show("Ошибка", tabs(base, active, item), message(error.message, "error"), btn);
+    show("Ошибка", tabs(base, active), message(error.message, "error"), btn);
   }
 }
 

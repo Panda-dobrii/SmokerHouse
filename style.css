@@ -369,6 +369,29 @@ h2 {
   text-align: center;
   font-weight: 600;
 }
+/* Каталог рецептов */
+.item-list {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.item-link {
+  display: block;
+  padding: 16px;
+  border-radius: 12px;
+  color: var(--color-dark);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.item-link:hover {
+  background-color: var(--color-accent-soft);
+}
 /* shag 5 — Адаптив */
 @media (max-width: 600px) {
   .header {
