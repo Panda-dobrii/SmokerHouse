@@ -369,3 +369,74 @@ h2 {
   text-align: center;
   font-weight: 600;
 }
+/* shag 5 — Адаптив */
+@media (max-width: 600px) {
+  .header {
+    padding: 16px 12px 0;
+  }
+
+  .brand {
+    font-size: 1.5rem;
+  }
+
+  .tagline {
+    font-size: 14px;
+  }
+
+  .nav {
+    gap: 4px;
+    margin-top: 12px;
+  }
+
+  .nav a {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+
+  .view {
+    padding: 16px 12px;
+  }
+
+  .view-title {
+    font-size: 1.4rem;
+    overflow-wrap: anywhere;
+  }
+
+  .search {
+    flex-direction: column;
+  }
+
+  .search-input,
+  .search .btn {
+    width: 100%;
+  }
+
+  .item-list {
+    grid-template-columns: 1fr;
+  }
+
+  .tabs {
+    flex-wrap: wrap;
+  }
+
+  .tab,
+  .fav-btn {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  .recipe-img {
+    width: 100%;
+  }
+
+  .ingredients-table th,
+  .ingredients-table td {
+    padding: 8px 10px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .footer {
+    padding: 16px 12px;
+  }
+}
