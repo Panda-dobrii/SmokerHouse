@@ -66,3 +66,20 @@ https://www.themealdb.com/api.php
 ## Технологии
 
 HTML, CSS, JavaScript, SPA, Fetch API, Async/Await.
+
+## Поиск рецептов
+
+Поиск выполняется по названию блюда через TheMealDB API.
+
+Адрес запроса:
+https://www.themealdb.com/api/json/v1/1/search.php?s=brisket
+
+Если рецепты не найдены, API возвращает {"meals": null}.
+Для обработки пустого результата используется data.meals ?? [].
+
+Результаты отображаются списком со ссылками на рецепты.
+
+При вводе от трех символов появляются до трех подсказок
+с задержкой 400 мс (debounce).
+
+Маршрут поиска: #/search/{text}
