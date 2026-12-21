@@ -372,5 +372,23 @@ function showItemTab(id, view) {
 }
 
 ROUTES.item = showItemTab;
+
+function toIngredients(item) {
+  const list = [];
+
+  for (let i = 1; i <= 20; i++) {
+    const name = item[`strIngredient${i}`];
+    const measure = item[`strMeasure${i}`];
+
+    if (name && name.trim() !== "") {
+      list.push({
+        name: name.trim(),
+        measure: measure?.trim() ?? "",
+      });
+    }
+  }
+
+  return list;
+}
 // ===== Запуск =====
 router();
