@@ -196,5 +196,36 @@ async function showItem(id) {
 }
 
 ROUTES.item = showItem;
+
+function searchForm(value = "") {
+  const form = el("form", "search");
+  const input = el("input", "search-input");
+
+  input.name = "q";
+  input.placeholder = "Например: brisket";
+  input.autocomplete = "off";
+  input.value = value;
+
+  const btn = el("button", "btn", "Найти");
+  btn.type = "submit";
+
+  form.append(input, btn);
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const query = input.value.trim();
+
+    if (query === "") {
+      return;
+    }
+
+    console.log(`поиск: ${query}`);
+
+    location.hash = `#/search/${encodeURIComponent(query)}`;
+  });
+
+  return form;
+}
 // ===== Запуск =====
 router();
