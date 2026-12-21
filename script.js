@@ -1,13 +1,13 @@
-console.log('script.js подключен');
+console.log("script.js подключен");
 
 // ===== Мой проект =====
 // Название: ✎
 // API: ✎ (адрес из README)
-const API = ''; // ✎ адрес API
+const API = ""; // ✎ адрес API
 
 // ===== Элементы =====
-const view = document.querySelector('#view');
-const nav = document.querySelector('#nav');
+const view = document.querySelector("#view");
+const nav = document.querySelector("#nav");
 
 // ===== Помощники вывода — готово =====
 // el('p', 'note', 'Текст') — новый элемент с классом и текстом
@@ -24,35 +24,48 @@ function el(tag, className, text) {
 
 // show('Заголовок', узел1, узел2…) — заменить экран целиком
 function show(title, ...nodes) {
-  view.innerHTML = '';
-  view.append(el('h2', 'view-title', title), ...nodes);
+  view.innerHTML = "";
+  view.append(el("h2", "view-title", title), ...nodes);
 }
 
 function message(text, kind) {
-  return el('p', `message ${kind || ''}`, text);
+  return el("p", `message ${kind || ""}`, text);
 }
 
 // Кнопка «Повторить» — заново открывает текущий экран
 function retryButton() {
-  const btn = el('button', 'btn', 'Повторить');
-  btn.addEventListener('click', () => router());
+  const btn = el("button", "btn", "Повторить");
+  btn.addEventListener("click", () => router());
   return btn;
 }
 
 // Подсветить пункт меню: data-page у ссылки совпадает с экраном
 function setActive(page) {
   let current = page;
-  if (page === 'city') {
-    current = 'cities'; // город — часть раздела «Города»
+  if (page === "city") {
+    current = "cities"; // город — часть раздела «Города»
   }
-  for (const a of nav.querySelectorAll('a')) {
-    a.classList.toggle('is-active', a.dataset.page === current);
+  for (const a of nav.querySelectorAll("a")) {
+    a.classList.toggle("is-active", a.dataset.page === current);
   }
 }
 
 // ===== Шаг 1. Адрес после #: parseHash() =====
 // ✎ как parseHash на уроке 52
+function parseHash() {
+  const hash = location.hash.slice(2);
+  const parts = hash.split("/");
 
+  return {
+    page: parts[0] || "home",
+    param: parts[1] || "",
+  };
+}
+
+window.addEventListener("hashchange", () => {
+  const route = parseHash();
+  console.log(`адрес: ${location.hash}, экран: ${route.page}`);
+});
 // ===== Шаг 2. Экраны и роутер: ROUTES, router(), «не найдено» =====
 // ✎ showHome, showAbout, showNotFound, ROUTES, router, hashchange
 
