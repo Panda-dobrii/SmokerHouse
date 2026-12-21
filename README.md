@@ -12,21 +12,57 @@
 
 Все API ниже бесплатные и без ключа. Перед работой откройте пример адреса в браузере и посмотрите ответ JSON.
 
-| API | Что внутри | Пример: список | Пример: один элемент |
-|---|---|---|---|
-| REST Countries | страны: флаги, столицы, население | https://restcountries.com/v3.1/all?fields=name,flags,capital,region,cca3 | https://restcountries.com/v3.1/alpha/KAZ |
-| TheMealDB | рецепты: блюда, категории, ингредиенты | https://www.themealdb.com/api/json/v1/1/search.php?s=chicken | https://www.themealdb.com/api/json/v1/1/lookup.php?i=52772 |
-| Rick and Morty | персонажи и эпизоды, страницы и фильтры | https://rickandmortyapi.com/api/character?page=1 | https://rickandmortyapi.com/api/character/1 |
-| PokeAPI | покемоны: характеристики и картинки | https://pokeapi.co/api/v2/pokemon?limit=20 | https://pokeapi.co/api/v2/pokemon/pikachu |
-| Open Library | книги: поиск, авторы, обложки | https://openlibrary.org/search.json?q=abai | https://openlibrary.org/works/OL45804W.json |
-| Art Institute of Chicago | картины музея с изображениями | https://api.artic.edu/api/v1/artworks?limit=12&fields=id,title,artist_display,image_id | https://api.artic.edu/api/v1/artworks/27992 |
-| Dog CEO | породы собак и фото | https://dog.ceo/api/breeds/list/all | https://dog.ceo/api/breed/husky/images/random/3 |
-| Open-Meteo | своя версия погоды: прогноз, воздух | https://air-quality-api.open-meteo.com/v1/air-quality?latitude=43.25&longitude=76.92&current=pm2_5 | https://geocoding-api.open-meteo.com/v1/search?name=Almaty&count=5&language=ru |
+| API                      | Что внутри                              | Пример: список                                                                                     | Пример: один элемент                                                           |
+| ------------------------ | --------------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| REST Countries           | страны: флаги, столицы, население       | https://restcountries.com/v3.1/all?fields=name,flags,capital,region,cca3                           | https://restcountries.com/v3.1/alpha/KAZ                                       |
+| TheMealDB                | рецепты: блюда, категории, ингредиенты  | https://www.themealdb.com/api/json/v1/1/search.php?s=chicken                                       | https://www.themealdb.com/api/json/v1/1/lookup.php?i=52772                     |
+| Rick and Morty           | персонажи и эпизоды, страницы и фильтры | https://rickandmortyapi.com/api/character?page=1                                                   | https://rickandmortyapi.com/api/character/1                                    |
+| PokeAPI                  | покемоны: характеристики и картинки     | https://pokeapi.co/api/v2/pokemon?limit=20                                                         | https://pokeapi.co/api/v2/pokemon/pikachu                                      |
+| Open Library             | книги: поиск, авторы, обложки           | https://openlibrary.org/search.json?q=abai                                                         | https://openlibrary.org/works/OL45804W.json                                    |
+| Art Institute of Chicago | картины музея с изображениями           | https://api.artic.edu/api/v1/artworks?limit=12&fields=id,title,artist_display,image_id             | https://api.artic.edu/api/v1/artworks/27992                                    |
+| Dog CEO                  | породы собак и фото                     | https://dog.ceo/api/breeds/list/all                                                                | https://dog.ceo/api/breed/husky/images/random/3                                |
+| Open-Meteo               | своя версия погоды: прогноз, воздух     | https://air-quality-api.open-meteo.com/v1/air-quality?latitude=43.25&longitude=76.92&current=pm2_5 | https://geocoding-api.open-meteo.com/v1/search?name=Almaty&count=5&language=ru |
 
 Можно взять другой API, если он бесплатный, без ключа и открывается в браузере, — покажите преподавателю.
 
 ## Заполните про свой проект
 
-- Название: ✎
-- API и ссылка на документацию: ✎
-- Экраны и адреса: `#/` — ✎, `#/list` — ✎, `#/item/id` — ✎, `#/about` — ✎
+# SMOKEHOUSE
+
+SPA-приложение с рецептами приготовления мяса в смокере.
+
+## Возможности
+
+- Главная страница
+- Каталог рецептов
+- Просмотр отдельного рецепта
+- Загрузка данных через API
+- Обработка ошибок
+- Повторный запрос
+
+## API
+
+TheMealDB API
+https://www.themealdb.com/api.php
+
+Используемые поля:
+
+- idMeal — идентификатор рецепта
+- strMeal — название блюда
+- strMealThumb — фотография
+- strCategory — категория
+- strArea — кухня
+- strIngredient1–20 — ингредиенты
+- strMeasure1–20 — количество
+- strInstructions — приготовление
+
+## Маршруты
+
+- #/home — главная
+- #/catalog — каталог
+- #/item/52927 — рецепт
+- #/about — о проекте
+
+## Технологии
+
+HTML, CSS, JavaScript, SPA, Fetch API, Async/Await.
