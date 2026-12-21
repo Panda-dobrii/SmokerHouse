@@ -428,5 +428,22 @@ async function getJson(url) {
 
   return data;
 }
+const FAV_KEY = "smokerhouse-favorites";
+
+function loadFavorites() {
+  try {
+    const list = JSON.parse(localStorage.getItem(FAV_KEY));
+
+    return Array.isArray(list) ? list : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveFavorites(list) {
+  localStorage.setItem(FAV_KEY, JSON.stringify(list));
+
+  console.log(`в избранном: ${list.length}`);
+}
 // ===== Запуск =====
 router();
