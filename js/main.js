@@ -1,42 +1,13 @@
 console.log("main.js подключен");
 
 import { getItem, searchItems } from "./api.js";
+import { el, show, message, retryButton } from "./ui.js";
 // ===== Мой проект =====
 // Название: ✎
 
 // ===== Элементы =====
-const view = document.querySelector("#view");
+
 const nav = document.querySelector("#nav");
-
-// ===== Помощники вывода — готово =====
-// el('p', 'note', 'Текст') — новый элемент с классом и текстом
-function el(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) {
-    node.className = className;
-  }
-  if (text !== undefined) {
-    node.textContent = text;
-  }
-  return node;
-}
-
-// show('Заголовок', узел1, узел2…) — заменить экран целиком
-function show(title, ...nodes) {
-  view.innerHTML = "";
-  view.append(el("h2", "view-title", title), ...nodes);
-}
-
-function message(text, kind) {
-  return el("p", `message ${kind || ""}`, text);
-}
-
-// Кнопка «Повторить» — заново открывает текущий экран
-function retryButton() {
-  const btn = el("button", "btn", "Повторить");
-  btn.addEventListener("click", () => router());
-  return btn;
-}
 
 // Подсветить пункт меню: data-page у ссылки совпадает с экраном
 function setActive(page) {
@@ -173,8 +144,7 @@ async function showItem(id, active) {
       return;
     }
 
-    const btn = el("button", "btn", "Повторить");
-    btn.addEventListener("click", () => router());
+    const btn = retryButton();
 
     show("Ошибка", tabs(base, active, item), message(error.message, "error"), btn);
   }
@@ -272,8 +242,7 @@ async function showSearch(text) {
       return;
     }
 
-    const btn = el("button", "btn", "Повторить");
-    btn.addEventListener("click", () => router());
+    const btn = retryButton();
 
     show("Поиск рецептов", form, message(error.message, "error"), btn);
   }
