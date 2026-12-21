@@ -59,6 +59,7 @@ function parseHash() {
   return {
     page: parts[0] || "home",
     param: parts[1] || "",
+    params: parts.slice(1),
   };
 }
 
@@ -92,7 +93,7 @@ function router() {
   if (screen === undefined) {
     showNotFound();
   } else {
-    screen(route.param);
+    screen(...route.params);
   }
 }
 
@@ -227,5 +228,24 @@ function searchForm(value = "") {
 
   return form;
 }
+
+function showSearch(text) {
+  const query = decodeURIComponent(text || "");
+  const form = searchForm(query);
+
+  if (query === "") {
+    show("Поиск рецептов", form, message("Введите название блюда."));
+    return;
+  }
+
+  if (query.length < 2) {
+    show("Поиск рецептов", form, message("Нужно хотя бы 2 буквы.", "error"));
+    return;
+  }
+
+  show("Поиск рецептов", form, message(`Ищем «${query}»…`));
+}
+
+ROUTES.search = showSearch;
 // ===== Запуск =====
 router();
