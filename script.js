@@ -409,6 +409,7 @@ function ingredientsTable(list) {
 }
 
 const TEN_MINUTES = 10 * 60 * 1000;
+const TIMEOUT = 5000;
 const cache = new Map();
 
 async function getJson(url) {
@@ -421,20 +422,40 @@ async function getJson(url) {
 
   console.log(`запрос: ${url}`);
 
-  const response = await fetch(url);
+  const controller = new AbortController();
 
-  if (!response.ok) {
-    throw new Error(`сервер ответил ${response.status}`);
+  const timer = setTimeout(() => controller.abort(), TIMEOUT);
+
+  try {
+    const response = await fetch(url, {
+      signal: controller.signal,
+    });
+
+    if (!response.ok) {
+      throw new Error(`сервер ответил ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    cache.set(url, {
+      data: data,
+      time: Date.now(),
+    });
+
+    return data;
+  } catch (error) {
+    if (error.name === "AbortError") {
+      throw new Error("Сервер не ответил за 5 секунд");
+    }
+
+    if (error.name === "TypeError") {
+      throw new Error("Нет связи с сервером — проверьте интернет");
+    }
+
+    throw error;
+  } finally {
+    clearTimeout(timer);
   }
-
-  const data = await response.json();
-
-  cache.set(url, {
-    data: data,
-    time: Date.now(),
-  });
-
-  return data;
 }
 const FAV_KEY = "smokerhouse-favorites";
 
@@ -523,5 +544,23 @@ function showFavorites() {
 }
 
 ROUTES.favorites = showFavorites;
+
+const OFFLINE_TEXT = "Нет интернета — новые данные не загрузятся";
+const offline = el("p", "offline", OFFLINE_TEXT);
+
+offline.hidden = navigator.onLine;
+
+document.body.prepend(offline);
+
+window.addEventListener("offline", () => {
+  offline.hidden = false;
+  console.log("сеть: нет");
+});
+
+window.addEventListener("online", () => {
+  offline.hidden = true;
+  console.log("сеть: есть");
+  router();
+});
 // ===== Запуск =====
 router();
