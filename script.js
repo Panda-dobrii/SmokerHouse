@@ -1,0 +1,69 @@
+console.log('script.js подключен');
+
+// ===== Мой проект =====
+// Название: ✎
+// API: ✎ (адрес из README)
+const API = ''; // ✎ адрес API
+
+// ===== Элементы =====
+const view = document.querySelector('#view');
+const nav = document.querySelector('#nav');
+
+// ===== Помощники вывода — готово =====
+// el('p', 'note', 'Текст') — новый элемент с классом и текстом
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) {
+    node.className = className;
+  }
+  if (text !== undefined) {
+    node.textContent = text;
+  }
+  return node;
+}
+
+// show('Заголовок', узел1, узел2…) — заменить экран целиком
+function show(title, ...nodes) {
+  view.innerHTML = '';
+  view.append(el('h2', 'view-title', title), ...nodes);
+}
+
+function message(text, kind) {
+  return el('p', `message ${kind || ''}`, text);
+}
+
+// Кнопка «Повторить» — заново открывает текущий экран
+function retryButton() {
+  const btn = el('button', 'btn', 'Повторить');
+  btn.addEventListener('click', () => router());
+  return btn;
+}
+
+// Подсветить пункт меню: data-page у ссылки совпадает с экраном
+function setActive(page) {
+  let current = page;
+  if (page === 'city') {
+    current = 'cities'; // город — часть раздела «Города»
+  }
+  for (const a of nav.querySelectorAll('a')) {
+    a.classList.toggle('is-active', a.dataset.page === current);
+  }
+}
+
+// ===== Шаг 1. Адрес после #: parseHash() =====
+// ✎ как parseHash на уроке 52
+
+// ===== Шаг 2. Экраны и роутер: ROUTES, router(), «не найдено» =====
+// ✎ showHome, showAbout, showNotFound, ROUTES, router, hashchange
+
+// ===== Шаг 3. Экран-список: ссылки на #/item/id =====
+// ✎
+
+// ===== Шаг 4. Запрос: fetch, проверка response.ok, response.json() =====
+// ✎
+
+// ===== Шаг 5. Экран элемента: загрузка, данные, ошибка =====
+// ✎
+
+// ===== Запуск =====
+// ✎ router();
