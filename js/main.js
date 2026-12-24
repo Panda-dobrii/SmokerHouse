@@ -3,11 +3,17 @@ console.log("main.js подключен");
 import { getItem, searchItems } from "./api.js";
 import { el, show, message, retryButton } from "./ui.js";
 import { loadFavorites, saveFavorites, isFavorite } from "./storage.js";
-import { getPosition } from "./geo.js";
+import { getPosition, distanceKm } from "./geo.js";
 // ===== Мой проект =====
 // Название: ✎
 
-// ===== Элементы =====
+const CAPITALS = [
+  { name: "Астана", lat: 51.17, lon: 71.43 },
+  { name: "Ташкент", lat: 41.31, lon: 69.28 },
+  { name: "Бишкек", lat: 42.87, lon: 74.59 },
+  { name: "Душанбе", lat: 38.56, lon: 68.77 },
+  { name: "Ашхабад", lat: 37.95, lon: 58.38 },
+];
 
 const nav = document.querySelector("#nav");
 
@@ -65,6 +71,32 @@ function showHere() {
       link.href = `https://www.openstreetmap.org/?mlat=${pos.lat}&mlon=${pos.lon}#map=15/${pos.lat}/${pos.lon}`;
 
       result.append(coords, accuracy, link);
+      const distances = CAPITALS.map((city) => {
+        return {
+          name: city.name,
+          km: distanceKm(pos, city),
+        };
+      });
+
+      distances.sort((a, b) => a.km - b.km);
+
+      const nearest = distances[0];
+
+      const title = el(
+        "h3",
+        "",
+        `Ближайшая столица: ${nearest.name} — ${Math.round(nearest.km)} км`,
+      );
+
+      const list = el("ul", "item-list");
+
+      for (const city of distances.slice(1)) {
+        const li = el("li", "message", `${city.name} — ${Math.round(city.km)} км`);
+
+        list.append(li);
+      }
+
+      result.append(title, list);
     } catch (error) {
       result.textContent = error.message;
     }
