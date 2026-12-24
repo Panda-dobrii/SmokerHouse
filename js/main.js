@@ -3,7 +3,7 @@ console.log("main.js подключен");
 import { getItem, searchItems } from "./api.js";
 import { el, show, message, retryButton } from "./ui.js";
 import { loadFavorites, saveFavorites, isFavorite } from "./storage.js";
-import "./geo.js";
+import { getPosition } from "./geo.js";
 // ===== Мой проект =====
 // Название: ✎
 
@@ -50,6 +50,15 @@ function showHere() {
   const btn = el("button", "btn", "📍 Где я?");
   const result = el("div", "result");
 
+  btn.addEventListener("click", async () => {
+    try {
+      const pos = await getPosition();
+
+      console.log(pos);
+    } catch (error) {
+      result.textContent = error.message;
+    }
+  });
   show("Моё местоположение", btn, result);
 }
 function showAbout() {
