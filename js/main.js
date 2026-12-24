@@ -54,7 +54,17 @@ function showHere() {
     try {
       const pos = await getPosition();
 
-      console.log(pos);
+      result.innerHTML = "";
+
+      const coords = el("p", "message", `Координаты: ${pos.lat.toFixed(2)}, ${pos.lon.toFixed(2)}`);
+
+      const accuracy = el("p", "message", `Точность: ±${pos.accuracy} м`);
+
+      const link = el("a", "btn", "Открыть на карте");
+
+      link.href = `https://www.openstreetmap.org/?mlat=${pos.lat}&mlon=${pos.lon}#map=15/${pos.lat}/${pos.lon}`;
+
+      result.append(coords, accuracy, link);
     } catch (error) {
       result.textContent = error.message;
     }
