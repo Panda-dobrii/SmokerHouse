@@ -15,6 +15,8 @@ export function el(tag, className, text) {
 }
 
 export function show(title, ...nodes) {
+  document.title =
+    title === "SmokerHouse" ? "SmokerHouse — рецепты мяса" : `${title} — SmokerHouse`;
   view.innerHTML = "";
 
   view.append(el("h2", "view-title", title), ...nodes);
