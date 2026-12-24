@@ -16,8 +16,8 @@ SPA-приложение с каталогом мясных рецептов,
 
 ## Что посмотреть
 
-- [Каталог рецептов](https://panda-dobrii.github.io/SmokerHouse/#/catalog)
-- [Копчёный брискет](https://panda-dobrii.github.io/SmokerHouse/#/item/52927)
+- [Каталог мясных блюд](https://panda-dobrii.github.io/SmokerHouse/#/catalog)
+- [Копчёный брискет по-монреальски](https://panda-dobrii.github.io/SmokerHouse/#/item/52927)
 - [Поиск рецептов](https://panda-dobrii.github.io/SmokerHouse/#/search)
 
 ## Как запустить у себя
