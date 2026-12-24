@@ -14,15 +14,25 @@ SPA-приложение с каталогом мясных рецептов,
 - Обработка ошибок сети и таймаут.
 - Адаптивная версия для телефона.
 
-## Как запустить
+## Что посмотреть
 
-1. Открыть проект в VS Code.
-2. Запустить index.html через Live Server.
+- [Каталог рецептов](https://panda-dobrii.github.io/SmokerHouse/#/catalog)
+- [Копчёный брискет](https://panda-dobrii.github.io/SmokerHouse/#/item/52927)
+- [Поиск рецептов](https://panda-dobrii.github.io/SmokerHouse/#/search)
 
-## API
+## Как запустить у себя
 
-TheMealDB — https://www.themealdb.com/api.php
+1. Скачать проект через Code → Download ZIP.
+2. Распаковать архив.
+3. Открыть папку проекта в VS Code.
+4. Запустить index.html через Open with Live Server.
 
+## Данные
+
+[TheMealDB](https://www.themealdb.com/api.php) —
+внешний API для получения рецептов блюд.
+
+Используется бесплатный тестовый ключ 1.
 Получение рецепта:
 https://www.themealdb.com/api/json/v1/1/lookup.php?i=52927
 
@@ -150,3 +160,7 @@ Fetch API, Async/Await, LocalStorage, Git, GitHub.
 На экране должна появиться инструкция по включению доступа.
 
 **Сайт:** https://panda-dobrii.github.io/SmokerHouse/
+
+## Автор
+
+Шамсутдинов Рамис, ИТ-группа, 2026.
