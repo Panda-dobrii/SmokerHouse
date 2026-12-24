@@ -3,7 +3,7 @@ console.log("main.js подключен");
 import { getItem, searchItems } from "./api.js";
 import { el, show, message, retryButton } from "./ui.js";
 import { loadFavorites, saveFavorites, isFavorite } from "./storage.js";
-import { getPosition, distanceKm } from "./geo.js";
+import { getPosition, distanceKm, permissionState } from "./geo.js";
 // ===== Мой проект =====
 // Название: ✎
 
@@ -52,11 +52,17 @@ window.addEventListener("hashchange", () => {
 function showHome() {
   show("SmokerHouse", message("Брискет и мясо в смокере"));
 }
-function showHere() {
+async function showHere() {
+  const myHash = location.hash;
+  const state = await permissionState();
+
+  if (location.hash !== myHash) {
+    return;
+  }
   const btn = el("button", "btn", "📍 Где я?");
   const result = el("div", "result");
 
-  btn.addEventListener("click", async () => {
+  async function locate() {
     try {
       const pos = await getPosition();
 
@@ -100,7 +106,25 @@ function showHere() {
     } catch (error) {
       result.textContent = error.message;
     }
-  });
+  }
+  if (state === "granted") {
+    show("Моё местоположение", result);
+    locate();
+    return;
+  }
+
+  if (state === "denied") {
+    const text = message(
+      "Нажмите на значок слева от адреса → Местоположение → Разрешить и обновите страницу.",
+      "error",
+    );
+
+    show("Моё местоположение", text);
+    return;
+  }
+
+  btn.addEventListener("click", locate);
+
   show("Моё местоположение", btn, result);
 }
 function showAbout() {

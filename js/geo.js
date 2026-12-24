@@ -42,3 +42,14 @@ export function distanceKm(a, b) {
 
   return 2 * R * Math.asin(Math.sqrt(h));
 }
+export async function permissionState() {
+  if (!navigator.permissions) {
+    return "prompt";
+  }
+
+  const status = await navigator.permissions.query({
+    name: "geolocation",
+  });
+
+  return status.state;
+}
