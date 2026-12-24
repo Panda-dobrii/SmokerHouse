@@ -3,6 +3,7 @@ console.log("main.js подключен");
 import { getItem, searchItems } from "./api.js";
 import { el, show, message, retryButton } from "./ui.js";
 import { loadFavorites, saveFavorites, isFavorite } from "./storage.js";
+import "./geo.js";
 // ===== Мой проект =====
 // Название: ✎
 
@@ -43,9 +44,14 @@ window.addEventListener("hashchange", () => {
 // ===== Шаг 2. Экраны и роутер: ROUTES, router(), «не найдено» =====
 // ✎ showHome, showAbout, showNotFound, ROUTES, router, hashchange
 function showHome() {
-  show("SMOKEHOUSE", message("Брискет и мясо в смокере"));
+  show("SmokerHouse", message("Брискет и мясо в смокере"));
 }
+function showHere() {
+  const btn = el("button", "btn", "📍 Где я?");
+  const result = el("div", "result");
 
+  show("Моё местоположение", btn, result);
+}
 function showAbout() {
   show("О проекте", message("Каталог рецептов приготовления мяса в смокере."));
 }
@@ -56,6 +62,7 @@ function showNotFound() {
 
 const ROUTES = {
   home: showHome,
+  here: showHere,
   about: showAbout,
 };
 
