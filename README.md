@@ -148,3 +148,5 @@ Fetch API, Async/Await, LocalStorage, Git, GitHub.
 5. Перейти в раздел «Где я?».
 
 На экране должна появиться инструкция по включению доступа.
+
+**Сайт:** https://panda-dobrii.github.io/SmokerHouse/
